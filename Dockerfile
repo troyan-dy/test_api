@@ -1,13 +1,12 @@
+FROM python:3.14-slim
 
-FROM python:3.14
-
-RUN mkdir app/
-WORKDIR /app/
+WORKDIR /app
 
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py /app/app.py
 
+EXPOSE 1337
 
 CMD ["python", "app.py"]
